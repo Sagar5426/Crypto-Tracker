@@ -15,7 +15,8 @@ struct MainTabView: View {
         case markets = 0
         case portfolio = 1
         case watchlist = 2
-        case settings = 3
+        case news = 3
+        case settings = 4
         
         var id: Int { rawValue }
     }
@@ -39,6 +40,12 @@ struct MainTabView: View {
                     Label("Watchlist", systemImage: "star.fill")
                 }
                 .tag(AppTab.watchlist)
+            
+            NewsView()
+                .tabItem {
+                    Label("News", systemImage: "newspaper.fill")
+                }
+                .tag(AppTab.news)
             
             SettingsView(showsDismissButton: false)
                 .tabItem {

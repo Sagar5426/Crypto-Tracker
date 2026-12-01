@@ -9,6 +9,7 @@ import SwiftUI
 
 struct SearchBarView: View {
     @Binding var searchText: String
+    var placeholder: String = "Search by name or symbol..."
     
     var body: some View {
         HStack(spacing: 10) {
@@ -16,7 +17,7 @@ struct SearchBarView: View {
                 .font(.subheadline)
                 .foregroundStyle(searchText.isEmpty ? Color.theme.secondaryText : Color.theme.accent)
             
-            TextField("Search by name or symbol...", text: $searchText)
+            TextField(placeholder, text: $searchText)
                 .font(.subheadline)
                 .foregroundStyle(Color.theme.accent)
                 .autocorrectionDisabled(true)

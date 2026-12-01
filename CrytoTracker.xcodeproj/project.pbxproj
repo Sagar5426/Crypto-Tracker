@@ -7,6 +7,11 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		4553CB8F30AF0E7F00C5C698 /* CashWalletViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4553CB8C30AF0E7F00C5C698 /* CashWalletViewModel.swift */; };
+		4553CB9030AF0E7F00C5C698 /* SettingsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4553CB8D30AF0E7F00C5C698 /* SettingsViewModel.swift */; };
+		4553CB9330AF0E9C00C5C698 /* ProfitAndLossViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4553CB9130AF0E9C00C5C698 /* ProfitAndLossViewModel.swift */; };
+		4553CC0830BF1ACC00C5C698 /* NewsArticleModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4553CC0730BF1ACC00C5C698 /* NewsArticleModel.swift */; };
+		4553CC0A30BF1ADA00C5C698 /* NewsDataService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4553CC0930BF1ADA00C5C698 /* NewsDataService.swift */; };
 		459ED34830A8B9E900116335 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 459ED31C30A8B9E900116335 /* LaunchScreen.storyboard */; };
 		459ED34930A8B9E900116335 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 459ED34230A8B9E900116335 /* Assets.xcassets */; };
 		459ED34B30A8B9E900116335 /* CircleButtonAnimationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 459ED2FE30A8B9E900116335 /* CircleButtonAnimationView.swift */; };
@@ -77,6 +82,11 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		4553CB8C30AF0E7F00C5C698 /* CashWalletViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CashWalletViewModel.swift; sourceTree = "<group>"; };
+		4553CB8D30AF0E7F00C5C698 /* SettingsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsViewModel.swift; sourceTree = "<group>"; };
+		4553CB9130AF0E9C00C5C698 /* ProfitAndLossViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfitAndLossViewModel.swift; sourceTree = "<group>"; };
+		4553CC0730BF1ACC00C5C698 /* NewsArticleModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewsArticleModel.swift; sourceTree = "<group>"; };
+		4553CC0930BF1ADA00C5C698 /* NewsDataService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewsDataService.swift; sourceTree = "<group>"; };
 		459ED2FE30A8B9E900116335 /* CircleButtonAnimationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CircleButtonAnimationView.swift; sourceTree = "<group>"; };
 		459ED2FF30A8B9E900116335 /* CircleButtonView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CircleButtonView.swift; sourceTree = "<group>"; };
 		459ED30130A8B9E900116335 /* CoinImageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoinImageView.swift; sourceTree = "<group>"; };
@@ -147,22 +157,17 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
+		4553CC0430BF1AA900C5C698 /* News */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = News;
+			sourceTree = "<group>";
+		};
 		459ED39E30ACE6C500116335 /* ViewModels */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = ViewModels;
 			sourceTree = "<group>";
 		};
 		459ED3A130ACE9CD00116335 /* ViewModels */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = ViewModels;
-			sourceTree = "<group>";
-		};
-		459ED3A430ACEAEE00116335 /* ViewModels */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = ViewModels;
-			sourceTree = "<group>";
-		};
-		459ED3AA30ACECA600116335 /* ViewModels */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = ViewModels;
 			sourceTree = "<group>";
@@ -182,6 +187,32 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		4553CB8E30AF0E7F00C5C698 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				4553CB8C30AF0E7F00C5C698 /* CashWalletViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		4553CB9230AF0E9C00C5C698 /* Subviews */ = {
+			isa = PBXGroup;
+			children = (
+				459ED39130AB056F00116335 /* CoinTradeRowView.swift */,
+				459ED39430AB17FB00116335 /* SummaryMetricCardView.swift */,
+			);
+			path = Subviews;
+			sourceTree = "<group>";
+		};
+		4553CB9430AF0EBF00C5C698 /* Cash Wallet */ = {
+			isa = PBXGroup;
+			children = (
+				459ED32330A8B9E900116335 /* Views */,
+				4553CB8E30AF0E7F00C5C698 /* ViewModels */,
+			);
+			path = "Cash Wallet";
+			sourceTree = "<group>";
+		};
 		4579C58C2E3A1ED200C447A9 = {
 			isa = PBXGroup;
 			children = (
@@ -302,7 +333,6 @@
 			isa = PBXGroup;
 			children = (
 				459ED32030A8B9E900116335 /* CashWalletView.swift */,
-				459ED32130A8B9E900116335 /* SettingsView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -310,10 +340,11 @@
 		459ED32430A8B9E900116335 /* Settings */ = {
 			isa = PBXGroup;
 			children = (
+				459ED32130A8B9E900116335 /* SettingsView.swift */,
+				4553CB8D30AF0E7F00C5C698 /* SettingsViewModel.swift */,
+				4553CB9430AF0EBF00C5C698 /* Cash Wallet */,
 				459ED39330AB16FB00116335 /* Profit And Loss  */,
-				459ED32330A8B9E900116335 /* Views */,
 				459ED39A30AB836900116335 /* TradeBook */,
-				459ED3AA30ACECA600116335 /* ViewModels */,
 			);
 			path = Settings;
 			sourceTree = "<group>";
@@ -326,6 +357,7 @@
 				459ED38030A8BA6700116335 /* Watchlist */,
 				459ED32430A8B9E900116335 /* Settings */,
 				459ED31B30A8B9E900116335 /* Home */,
+				4553CC0430BF1AA900C5C698 /* News */,
 			);
 			path = Core;
 			sourceTree = "<group>";
@@ -352,6 +384,7 @@
 				459ED33030A8B9E900116335 /* MarketDataModel.swift */,
 				459ED33130A8B9E900116335 /* PortfolioContainer.xcdatamodeld */,
 				459ED33230A8B9E900116335 /* StatisticModel.swift */,
+				4553CC0730BF1ACC00C5C698 /* NewsArticleModel.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -368,6 +401,7 @@
 				459ED33A30A8B9E900116335 /* TransactionDataService.swift */,
 				459ED33B30A8B9E900116335 /* WalletDataService.swift */,
 				459ED33C30A8B9E900116335 /* WatchlistDataService.swift */,
+				4553CC0930BF1ADA00C5C698 /* NewsDataService.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -435,9 +469,8 @@
 			isa = PBXGroup;
 			children = (
 				459ED32230A8B9E900116335 /* ProfitAndLossView.swift */,
-				459ED39130AB056F00116335 /* CoinTradeRowView.swift */,
-				459ED39430AB17FB00116335 /* SummaryMetricCardView.swift */,
-				459ED3A430ACEAEE00116335 /* ViewModels */,
+				4553CB9130AF0E9C00C5C698 /* ProfitAndLossViewModel.swift */,
+				4553CB9230AF0E9C00C5C698 /* Subviews */,
 			);
 			path = "Profit And Loss ";
 			sourceTree = "<group>";
@@ -467,10 +500,9 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
+				4553CC0430BF1AA900C5C698 /* News */,
 				459ED39E30ACE6C500116335 /* ViewModels */,
 				459ED3A130ACE9CD00116335 /* ViewModels */,
-				459ED3A430ACEAEE00116335 /* ViewModels */,
-				459ED3AA30ACECA600116335 /* ViewModels */,
 			);
 			name = CrytoTracker;
 			packageProductDependencies = (
@@ -541,6 +573,7 @@
 				459ED34B30A8B9E900116335 /* CircleButtonAnimationView.swift in Sources */,
 				459ED3A930ACEBC500116335 /* TradeBookViewModel.swift in Sources */,
 				459ED34C30A8B9E900116335 /* CircleButtonView.swift in Sources */,
+				4553CB9330AF0E9C00C5C698 /* ProfitAndLossViewModel.swift in Sources */,
 				459ED3B230ACEEE300116335 /* MarketScreenViewModel.swift in Sources */,
 				459ED34D30A8B9E900116335 /* CoinImageView.swift in Sources */,
 				459ED34E30A8B9E900116335 /* CoinImageViewModel.swift in Sources */,
@@ -570,6 +603,7 @@
 				459ED36330A8B9E900116335 /* ProfitAndLossView.swift in Sources */,
 				459ED36430A8B9E900116335 /* Color.swift in Sources */,
 				459ED36530A8B9E900116335 /* Date.swift in Sources */,
+				4553CC0A30BF1ADA00C5C698 /* NewsDataService.swift in Sources */,
 				459ED36630A8B9E900116335 /* Double.swift in Sources */,
 				459ED36730A8B9E900116335 /* PreviewProvider.swift in Sources */,
 				459ED36830A8B9E900116335 /* String.swift in Sources */,
@@ -587,7 +621,10 @@
 				459ED37130A8B9E900116335 /* CoinDetailDataService.swift in Sources */,
 				459ED37230A8B9E900116335 /* CoinImageService.swift in Sources */,
 				459ED37330A8B9E900116335 /* MarketChartDataService.swift in Sources */,
+				4553CC0830BF1ACC00C5C698 /* NewsArticleModel.swift in Sources */,
 				459ED37430A8B9E900116335 /* MarketDataService.swift in Sources */,
+				4553CB8F30AF0E7F00C5C698 /* CashWalletViewModel.swift in Sources */,
+				4553CB9030AF0E7F00C5C698 /* SettingsViewModel.swift in Sources */,
 				459ED3B630ACF0D900116335 /* ChartViewModel.swift in Sources */,
 				459ED37530A8B9E900116335 /* PortfolioDataService.swift in Sources */,
 				459ED37630A8B9E900116335 /* TransactionDataService.swift in Sources */,

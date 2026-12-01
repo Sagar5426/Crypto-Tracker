@@ -24,6 +24,7 @@ struct HeaderView: View {
     let title: String
     var showSearchBar: Binding<Bool>? = nil
     var searchText: Binding<String>? = nil
+    var searchPlaceholder: String = "Search by name or symbol..."
     var isLoading: Bool = false
     var showLiveBadge: Bool = false
     var showProBadge: Bool = false
@@ -39,6 +40,7 @@ struct HeaderView: View {
         title: String,
         showSearchBar: Binding<Bool>? = nil,
         searchText: Binding<String>? = nil,
+        searchPlaceholder: String = "Search by name or symbol...",
         isLoading: Bool = false,
         showLiveBadge: Bool = false,
         showProBadge: Bool = false,
@@ -51,6 +53,7 @@ struct HeaderView: View {
         self.title = title
         self.showSearchBar = showSearchBar
         self.searchText = searchText
+        self.searchPlaceholder = searchPlaceholder
         self.isLoading = isLoading
         self.showLiveBadge = showLiveBadge
         self.showProBadge = showProBadge
@@ -192,7 +195,7 @@ struct HeaderView: View {
             
             // Expandable Search Bar in top header
             if let showSearchBar = showSearchBar, let searchText = searchText, showSearchBar.wrappedValue && showSearchButton {
-                SearchBarView(searchText: searchText)
+                SearchBarView(searchText: searchText, placeholder: searchPlaceholder)
                     .transition(.move(edge: .top).combined(with: .opacity))
             }
         }
