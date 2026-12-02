@@ -20,7 +20,7 @@ struct NewsView: View {
     // MARK: - Layout State
     @State private var scrollViewOffset: CGFloat = 0
     @State private var topSafeAreaInset: CGFloat = 59
-    @State private var topSectionHeight: CGFloat = 210
+    @State private var topSectionHeight: CGFloat = 68
     
     // MARK: - Initializer
     init(viewModel: NewsViewModel? = nil) {
@@ -72,6 +72,10 @@ struct NewsView: View {
                 )
                 .environmentObject(marketVM)
             }
+            .sheet(isPresented: $viewModel.showSavedPostsSheet) {
+                SavedNewsSheet(viewModel: viewModel)
+                    .environmentObject(marketVM)
+            }
             .fullScreenCover(item: $viewModel.selectedCoinForDetail) { coin in
                 NavigationStack {
                     CoinDetailView(coin: coin)
@@ -85,22 +89,14 @@ struct NewsView: View {
 extension NewsView {
     
     private var collapseProgress: Double {
-        if viewModel.showSearchBar || !viewModel.searchText.isEmpty {
-            return 0.0
-        }
         guard scrollViewOffset < 0 else { return 0.0 }
         let collapseDistance = max(1.0, topSectionHeight - 10)
         return min(1.0, Double(-scrollViewOffset / collapseDistance))
     }
     
     private var headerFadeOpacity: Double {
-        let progress = min(1.0, max(0.0, collapseProgress / 0.55))
+        let progress = min(1.0, max(0.0, collapseProgress / 0.65))
         return 1.0 - (progress * progress)
-    }
-    
-    private var pulseCardFadeOpacity: Double {
-        let progress = min(1.0, max(0.0, collapseProgress / 0.85))
-        return 1.0 - progress
     }
     
     private var contentFadeOpacity: Double {
@@ -159,39 +155,35 @@ extension NewsView {
     }
     
     private var topCollapsibleSection: some View {
-        VStack(spacing: 14) {
-            HeaderView(
-                title: "News",
-                showSearchBar: $viewModel.showSearchBar,
-                searchText: $viewModel.searchText,
-                searchPlaceholder: "Search crypto, stocks, politics, or sources...",
-                isLoading: viewModel.isLoading,
-                showLiveBadge: !viewModel.isUsingSampleFeed,
-                onRefresh: {
-                    Task {
-                        await viewModel.refreshNews()
-                    }
+        HeaderView(
+            title: "News",
+            isLoading: viewModel.isLoading,
+            showLiveBadge: !viewModel.isUsingSampleFeed,
+            showSearchButton: false,
+            savedCount: viewModel.savedCount,
+            onSavedTap: {
+                viewModel.openSavedPosts()
+            },
+            onRefresh: {
+                Task {
+                    await viewModel.refreshNews()
                 }
-            )
-            .opacity(headerFadeOpacity)
-            .scaleEffect(1.0 - (collapseProgress * 0.03), anchor: .top)
-            .offset(y: min(0, -scrollViewOffset * 0.15))
-            
-            newsPulseCard
-                .opacity(pulseCardFadeOpacity)
-                .scaleEffect(1.0 - (collapseProgress * 0.04), anchor: .top)
-        }
+            }
+        )
+        .opacity(headerFadeOpacity)
+        .scaleEffect(1.0 - (collapseProgress * 0.03), anchor: .top)
+        .offset(y: min(0, -scrollViewOffset * 0.15))
         .background(
             GeometryReader { geo in
                 Color.clear
                     .onAppear {
                         if geo.size.height > 0 {
-                            topSectionHeight = geo.size.height + 12
+                            topSectionHeight = geo.size.height + 10
                         }
                     }
                     .onChange(of: geo.size.height) { _, newHeight in
                         if newHeight > 0 {
-                            topSectionHeight = newHeight + 12
+                            topSectionHeight = newHeight + 10
                         }
                     }
             }
@@ -208,7 +200,7 @@ extension NewsView {
                         .zIndex(1)
                     
                     Section {
-                        // Featured Breaking Carousel (only in All view without search/sentiment filter)
+                        // Featured Breaking Carousel (only in All view without sentiment filter)
                         if viewModel.shouldShowFeaturedCarousel {
                             featuredCarouselSection
                                 .transition(.opacity.combined(with: .scale(scale: 0.98, anchor: .top)))
@@ -242,157 +234,8 @@ extension NewsView {
     }
 }
 
-// MARK: - News Pulse Card & Sticky Category Chips
+// MARK: - Sticky Category Chips
 extension NewsView {
-    
-    private var newsPulseCard: some View {
-        let sentiment = viewModel.overallSentiment
-        let total = max(1, viewModel.totalStoriesCount)
-        
-        return VStack(spacing: 12) {
-            HStack(alignment: .center) {
-                HStack(spacing: 10) {
-                    ZStack {
-                        Circle()
-                            .fill(Color.indigo.opacity(0.15))
-                            .frame(width: 36, height: 36)
-                        Image(systemName: "waveform.path.ecg")
-                            .font(.system(size: 16, weight: .semibold))
-                            .foregroundStyle(Color.indigo)
-                    }
-                    
-                    VStack(alignment: .leading, spacing: 2) {
-                        HStack(spacing: 6) {
-                            Text("Market & Crypto Pulse")
-                                .font(.system(size: 16, weight: .bold, design: .rounded))
-                                .foregroundStyle(Color.theme.accent)
-                            
-                            if viewModel.isUsingSampleFeed {
-                                Text("SAMPLE")
-                                    .font(.system(size: 9, weight: .black))
-                                    .foregroundStyle(Color.indigo)
-                                    .padding(.horizontal, 6)
-                                    .padding(.vertical, 2)
-                                    .background(Color.indigo.opacity(0.12))
-                                    .clipShape(Capsule())
-                            }
-                        }
-                        
-                        Text("Crypto, Tech, Macro & Politics • \(viewModel.breakingCount) breaking")
-                            .font(.caption2)
-                            .fontWeight(.medium)
-                            .foregroundStyle(Color.theme.secondaryText)
-                    }
-                }
-                
-                Spacer()
-                
-                // Overall Sentiment Badge
-                HStack(spacing: 4) {
-                    Image(systemName: sentiment.systemImage)
-                        .font(.system(size: 10, weight: .bold))
-                    Text(sentiment.rawValue)
-                        .font(.system(size: 12, weight: .bold, design: .rounded))
-                }
-                .foregroundStyle(sentiment.tintColor)
-                .padding(.horizontal, 10)
-                .padding(.vertical, 6)
-                .background(sentiment.tintColor.opacity(0.12))
-                .clipShape(Capsule())
-            }
-            
-            // Segmented Sentiment Distribution Bar
-            GeometryReader { geo in
-                let width = max(0, geo.size.width)
-                let bullW = width * CGFloat(viewModel.bullishCount) / CGFloat(total)
-                let neutW = width * CGFloat(viewModel.neutralCount) / CGFloat(total)
-                let bearW = max(0, width - bullW - neutW)
-                
-                HStack(spacing: 2) {
-                    if viewModel.bullishCount > 0 {
-                        Capsule()
-                            .fill(Color.theme.green)
-                            .frame(width: max(6, bullW - 2))
-                    }
-                    if viewModel.neutralCount > 0 {
-                        Capsule()
-                            .fill(Color.theme.secondaryText.opacity(0.45))
-                            .frame(width: max(6, neutW - 2))
-                    }
-                    if viewModel.bearishCount > 0 {
-                        Capsule()
-                            .fill(Color.theme.red)
-                            .frame(width: max(6, bearW))
-                    }
-                }
-            }
-            .frame(height: 6)
-            
-            // Bottom Sentiment Counts + Saved Shortcut
-            HStack(spacing: 12) {
-                sentimentStatLabel(
-                    title: "Bullish",
-                    count: viewModel.bullishCount,
-                    color: Color.theme.green
-                )
-                
-                sentimentStatLabel(
-                    title: "Neutral",
-                    count: viewModel.neutralCount,
-                    color: Color.theme.secondaryText
-                )
-                
-                sentimentStatLabel(
-                    title: "Bearish",
-                    count: viewModel.bearishCount,
-                    color: Color.theme.red
-                )
-                
-                Spacer()
-                
-                Button {
-                    viewModel.selectCategory(viewModel.selectedCategory == .saved ? .all : .saved)
-                } label: {
-                    HStack(spacing: 4) {
-                        Image(systemName: "bookmark.fill")
-                            .font(.system(size: 10))
-                            .foregroundStyle(Color.yellow)
-                        Text("\(viewModel.savedCount) Saved")
-                            .font(.system(size: 11, weight: .bold))
-                            .foregroundStyle(Color.theme.accent)
-                    }
-                    .padding(.horizontal, 9)
-                    .padding(.vertical, 4)
-                    .background(Color.theme.secondaryText.opacity(0.1))
-                    .clipShape(Capsule())
-                }
-                .buttonStyle(.plain)
-            }
-        }
-        .padding(14)
-        .background(
-            RoundedRectangle(cornerRadius: 16, style: .continuous)
-                .fill(Color.theme.background)
-                .shadow(color: Color.theme.accent.opacity(0.05), radius: 8, x: 0, y: 3)
-                .overlay(
-                    RoundedRectangle(cornerRadius: 16, style: .continuous)
-                        .stroke(Color.theme.secondaryText.opacity(0.12), lineWidth: 1)
-                )
-        )
-        .padding(.horizontal)
-    }
-    
-    private func sentimentStatLabel(title: String, count: Int, color: Color) -> some View {
-        HStack(spacing: 4) {
-            Circle()
-                .fill(color)
-                .frame(width: 6, height: 6)
-            Text("\(count) \(title)")
-                .font(.caption2)
-                .fontWeight(.semibold)
-                .foregroundStyle(Color.theme.secondaryText)
-        }
-    }
     
     private var categoryChipsRow: some View {
         VStack(spacing: 0) {
@@ -643,7 +486,7 @@ extension NewsView {
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 32)
             
-            if viewModel.selectedCategory != .all || viewModel.selectedSentimentFilter != nil || !viewModel.searchText.isEmpty {
+            if viewModel.selectedCategory != .all || viewModel.selectedSentimentFilter != nil {
                 Button {
                     viewModel.clearFilters()
                 } label: {
@@ -665,9 +508,6 @@ extension NewsView {
     }
     
     private var emptyStateTitle: String {
-        if !viewModel.searchText.isEmpty {
-            return "No stories for \"\(viewModel.searchText)\""
-        }
         if viewModel.selectedCategory == .saved {
             return "No Saved Stories Yet"
         }
@@ -675,11 +515,8 @@ extension NewsView {
     }
     
     private var emptyStateSubtitle: String {
-        if !viewModel.searchText.isEmpty {
-            return "Try searching by another coin ticker, headline keyword, or publisher."
-        }
         if viewModel.selectedCategory == .saved {
-            return "Tap the bookmark icon on any crypto story to save it here for quick reading later."
+            return "Tap the bookmark icon on any story to save it permanently in Core Data."
         }
         return "Try switching categories or clearing the active sentiment filter."
     }

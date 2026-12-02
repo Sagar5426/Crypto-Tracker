@@ -12,11 +12,11 @@ final class NewsViewModel: ObservableObject {
     
     // MARK: - Published State
     @Published private(set) var articles: [NewsArticleModel] = []
+    @Published private(set) var savedArticles: [NewsArticleModel] = []
     @Published private(set) var bookmarkedIDs: Set<String> = []
     @Published var selectedCategory: NewsCategory = .all
     @Published var selectedSentimentFilter: NewsSentiment? = nil
-    @Published var searchText: String = ""
-    @Published var showSearchBar: Bool = false
+    @Published var showSavedPostsSheet: Bool = false
     @Published private(set) var isLoading: Bool = false
     @Published var errorMessage: String? = nil
     @Published var selectedArticle: NewsArticleModel? = nil
@@ -24,12 +24,21 @@ final class NewsViewModel: ObservableObject {
     
     // MARK: - Dependencies
     private let service: NewsDataService
+    private let savedNewsService: SavedNewsDataService
     private var hasLoadedOnce: Bool = false
     
     // MARK: - Init
-    init(service: NewsDataService = NewsDataService(), preloadSampleData: Bool = false) {
+    init(
+        service: NewsDataService = NewsDataService(),
+        savedNewsService: SavedNewsDataService? = nil,
+        preloadSampleData: Bool = false
+    ) {
         self.service = service
-        self.bookmarkedIDs = service.loadBookmarkedIDs()
+        let store = savedNewsService ?? SavedNewsDataService()
+        self.savedNewsService = store
+        self.savedArticles = store.savedArticles
+        self.bookmarkedIDs = store.savedArticleIDs
+        
         if preloadSampleData {
             self.articles = NewsArticleModel.sampleArticles
             self.hasLoadedOnce = true
@@ -50,19 +59,25 @@ final class NewsViewModel: ObservableObject {
         return Array(articles.prefix(3))
     }
     
+    var shouldShowFeaturedCarousel: Bool {
+        selectedCategory == .all &&
+        selectedSentimentFilter == nil &&
+        !featuredArticles.isEmpty
+    }
+    
     var filteredArticles: [NewsArticleModel] {
-        var result = articles
+        var result: [NewsArticleModel]
         
-        // 1. Category filter
+        // 1. Category filter (.saved always pulls directly from CoreData)
         switch selectedCategory {
         case .all:
-            break
+            result = articles
         case .breaking:
-            result = result.filter { $0.isBreaking }
+            result = articles.filter { $0.isBreaking }
         case .saved:
-            result = result.filter { bookmarkedIDs.contains($0.id) }
+            result = savedArticles
         case .stocksAndTech, .politics, .macro, .bitcoin, .ethereum, .defi:
-            result = result.filter { $0.category == selectedCategory }
+            result = articles.filter { $0.category == selectedCategory }
         }
         
         // 2. Optional sentiment filter
@@ -70,27 +85,7 @@ final class NewsViewModel: ObservableObject {
             result = result.filter { $0.sentiment == sentiment }
         }
         
-        // 3. Search filter
-        let query = searchText.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
-        if !query.isEmpty {
-            result = result.filter { article in
-                article.title.lowercased().contains(query) ||
-                article.summary.lowercased().contains(query) ||
-                (article.marketImpactSummary?.lowercased().contains(query) ?? false) ||
-                article.sourceName.lowercased().contains(query) ||
-                article.category.rawValue.lowercased().contains(query) ||
-                article.relatedCoinSymbols.contains(where: { $0.lowercased().contains(query) })
-            }
-        }
-        
         return result
-    }
-    
-    var shouldShowFeaturedCarousel: Bool {
-        selectedCategory == .all &&
-        selectedSentimentFilter == nil &&
-        searchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty &&
-        !featuredArticles.isEmpty
     }
     
     // MARK: - Pulse & Sentiment Metrics
@@ -104,7 +99,7 @@ final class NewsViewModel: ObservableObject {
     }
     
     var savedCount: Int {
-        articles.filter { bookmarkedIDs.contains($0.id) }.count
+        savedArticles.count
     }
     
     var bullishCount: Int {
@@ -119,11 +114,6 @@ final class NewsViewModel: ObservableObject {
         articles.filter { $0.sentiment == .bearish }.count
     }
     
-    var bullishPercentage: Double {
-        guard !articles.isEmpty else { return 0 }
-        return (Double(bullishCount) / Double(articles.count)) * 100.0
-    }
-    
     var overallSentiment: NewsSentiment {
         if bullishCount > bearishCount && bullishCount >= neutralCount {
             return .bullish
@@ -136,6 +126,7 @@ final class NewsViewModel: ObservableObject {
     // MARK: - Actions
     
     func loadNewsIfNeeded() async {
+        syncSavedArticles()
         guard !hasLoadedOnce else { return }
         await refreshNews()
     }
@@ -152,11 +143,11 @@ final class NewsViewModel: ObservableObject {
         } catch {
             self.errorMessage = error.localizedDescription
             if articles.isEmpty {
-                // Keep UI usable with curated fallback if live fetch fails before any data loaded
                 self.articles = NewsArticleModel.sampleArticles
             }
         }
         
+        syncSavedArticles()
         isLoading = false
     }
     
@@ -180,13 +171,17 @@ final class NewsViewModel: ObservableObject {
     
     func toggleBookmark(for article: NewsArticleModel) {
         withAnimation(.spring(response: 0.28, dampingFraction: 0.75)) {
-            if bookmarkedIDs.contains(article.id) {
-                bookmarkedIDs.remove(article.id)
-            } else {
-                bookmarkedIDs.insert(article.id)
-            }
+            savedNewsService.toggleSave(article: article)
+            syncSavedArticles()
         }
-        service.saveBookmarkedIDs(bookmarkedIDs)
+        HapticManager.impact(style: .light)
+    }
+    
+    func removeSavedArticle(_ article: NewsArticleModel) {
+        withAnimation(.spring(response: 0.28, dampingFraction: 0.75)) {
+            savedNewsService.removeSaved(articleID: article.id)
+            syncSavedArticles()
+        }
         HapticManager.impact(style: .light)
     }
     
@@ -209,11 +204,21 @@ final class NewsViewModel: ObservableObject {
         HapticManager.impact(style: .light)
     }
     
+    func openSavedPosts() {
+        syncSavedArticles()
+        showSavedPostsSheet = true
+        HapticManager.impact(style: .light)
+    }
+    
     func clearFilters() {
         withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) {
             selectedCategory = .all
             selectedSentimentFilter = nil
-            searchText = ""
         }
+    }
+    
+    private func syncSavedArticles() {
+        savedArticles = savedNewsService.savedArticles
+        bookmarkedIDs = savedNewsService.savedArticleIDs
     }
 }

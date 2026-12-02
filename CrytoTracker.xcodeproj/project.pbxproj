@@ -12,6 +12,14 @@
 		4553CB9330AF0E9C00C5C698 /* ProfitAndLossViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4553CB9130AF0E9C00C5C698 /* ProfitAndLossViewModel.swift */; };
 		4553CC0830BF1ACC00C5C698 /* NewsArticleModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4553CC0730BF1ACC00C5C698 /* NewsArticleModel.swift */; };
 		4553CC0A30BF1ADA00C5C698 /* NewsDataService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4553CC0930BF1ADA00C5C698 /* NewsDataService.swift */; };
+		4553CC2030BFE6CF00C5C698 /* NewsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4553CC1730BFE6CF00C5C698 /* NewsViewModel.swift */; };
+		4553CC2130BFE6CF00C5C698 /* NewsArticleDetailSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4553CC1930BFE6CF00C5C698 /* NewsArticleDetailSheet.swift */; };
+		4553CC2230BFE6CF00C5C698 /* NewsArticleRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4553CC1A30BFE6CF00C5C698 /* NewsArticleRowView.swift */; };
+		4553CC2430BFE6CF00C5C698 /* NewsThumbnailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4553CC1C30BFE6CF00C5C698 /* NewsThumbnailView.swift */; };
+		4553CC2530BFE6CF00C5C698 /* NewsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4553CC1D30BFE6CF00C5C698 /* NewsView.swift */; };
+		4553CC2730BFE78F00C5C698 /* SavedNewsDataService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4553CC2630BFE78F00C5C698 /* SavedNewsDataService.swift */; };
+		4553CC2930BFE7BB00C5C698 /* SavedNewsSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4553CC2830BFE7BB00C5C698 /* SavedNewsSheet.swift */; };
+		4553CC2B30BFE93500C5C698 /* NewsFeaturedCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4553CC2A30BFE93500C5C698 /* NewsFeaturedCardView.swift */; };
 		459ED34830A8B9E900116335 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 459ED31C30A8B9E900116335 /* LaunchScreen.storyboard */; };
 		459ED34930A8B9E900116335 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 459ED34230A8B9E900116335 /* Assets.xcassets */; };
 		459ED34B30A8B9E900116335 /* CircleButtonAnimationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 459ED2FE30A8B9E900116335 /* CircleButtonAnimationView.swift */; };
@@ -87,6 +95,14 @@
 		4553CB9130AF0E9C00C5C698 /* ProfitAndLossViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfitAndLossViewModel.swift; sourceTree = "<group>"; };
 		4553CC0730BF1ACC00C5C698 /* NewsArticleModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewsArticleModel.swift; sourceTree = "<group>"; };
 		4553CC0930BF1ADA00C5C698 /* NewsDataService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewsDataService.swift; sourceTree = "<group>"; };
+		4553CC1730BFE6CF00C5C698 /* NewsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewsViewModel.swift; sourceTree = "<group>"; };
+		4553CC1930BFE6CF00C5C698 /* NewsArticleDetailSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewsArticleDetailSheet.swift; sourceTree = "<group>"; };
+		4553CC1A30BFE6CF00C5C698 /* NewsArticleRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewsArticleRowView.swift; sourceTree = "<group>"; };
+		4553CC1C30BFE6CF00C5C698 /* NewsThumbnailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewsThumbnailView.swift; sourceTree = "<group>"; };
+		4553CC1D30BFE6CF00C5C698 /* NewsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewsView.swift; sourceTree = "<group>"; };
+		4553CC2630BFE78F00C5C698 /* SavedNewsDataService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavedNewsDataService.swift; sourceTree = "<group>"; };
+		4553CC2830BFE7BB00C5C698 /* SavedNewsSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavedNewsSheet.swift; sourceTree = "<group>"; };
+		4553CC2A30BFE93500C5C698 /* NewsFeaturedCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewsFeaturedCardView.swift; sourceTree = "<group>"; };
 		459ED2FE30A8B9E900116335 /* CircleButtonAnimationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CircleButtonAnimationView.swift; sourceTree = "<group>"; };
 		459ED2FF30A8B9E900116335 /* CircleButtonView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CircleButtonView.swift; sourceTree = "<group>"; };
 		459ED30130A8B9E900116335 /* CoinImageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoinImageView.swift; sourceTree = "<group>"; };
@@ -157,11 +173,6 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		4553CC0430BF1AA900C5C698 /* News */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = News;
-			sourceTree = "<group>";
-		};
 		459ED39E30ACE6C500116335 /* ViewModels */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = ViewModels;
@@ -211,6 +222,36 @@
 				4553CB8E30AF0E7F00C5C698 /* ViewModels */,
 			);
 			path = "Cash Wallet";
+			sourceTree = "<group>";
+		};
+		4553CC1830BFE6CF00C5C698 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				4553CC1730BFE6CF00C5C698 /* NewsViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		4553CC1E30BFE6CF00C5C698 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				4553CC1930BFE6CF00C5C698 /* NewsArticleDetailSheet.swift */,
+				4553CC1A30BFE6CF00C5C698 /* NewsArticleRowView.swift */,
+				4553CC1C30BFE6CF00C5C698 /* NewsThumbnailView.swift */,
+				4553CC1D30BFE6CF00C5C698 /* NewsView.swift */,
+				4553CC2830BFE7BB00C5C698 /* SavedNewsSheet.swift */,
+				4553CC2A30BFE93500C5C698 /* NewsFeaturedCardView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		4553CC1F30BFE6CF00C5C698 /* News */ = {
+			isa = PBXGroup;
+			children = (
+				4553CC1830BFE6CF00C5C698 /* ViewModels */,
+				4553CC1E30BFE6CF00C5C698 /* Views */,
+			);
+			path = News;
 			sourceTree = "<group>";
 		};
 		4579C58C2E3A1ED200C447A9 = {
@@ -357,7 +398,7 @@
 				459ED38030A8BA6700116335 /* Watchlist */,
 				459ED32430A8B9E900116335 /* Settings */,
 				459ED31B30A8B9E900116335 /* Home */,
-				4553CC0430BF1AA900C5C698 /* News */,
+				4553CC1F30BFE6CF00C5C698 /* News */,
 			);
 			path = Core;
 			sourceTree = "<group>";
@@ -402,6 +443,7 @@
 				459ED33B30A8B9E900116335 /* WalletDataService.swift */,
 				459ED33C30A8B9E900116335 /* WatchlistDataService.swift */,
 				4553CC0930BF1ADA00C5C698 /* NewsDataService.swift */,
+				4553CC2630BFE78F00C5C698 /* SavedNewsDataService.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -500,7 +542,6 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				4553CC0430BF1AA900C5C698 /* News */,
 				459ED39E30ACE6C500116335 /* ViewModels */,
 				459ED3A130ACE9CD00116335 /* ViewModels */,
 			);
@@ -574,6 +615,7 @@
 				459ED3A930ACEBC500116335 /* TradeBookViewModel.swift in Sources */,
 				459ED34C30A8B9E900116335 /* CircleButtonView.swift in Sources */,
 				4553CB9330AF0E9C00C5C698 /* ProfitAndLossViewModel.swift in Sources */,
+				4553CC2730BFE78F00C5C698 /* SavedNewsDataService.swift in Sources */,
 				459ED3B230ACEEE300116335 /* MarketScreenViewModel.swift in Sources */,
 				459ED34D30A8B9E900116335 /* CoinImageView.swift in Sources */,
 				459ED34E30A8B9E900116335 /* CoinImageViewModel.swift in Sources */,
@@ -605,6 +647,7 @@
 				459ED36530A8B9E900116335 /* Date.swift in Sources */,
 				4553CC0A30BF1ADA00C5C698 /* NewsDataService.swift in Sources */,
 				459ED36630A8B9E900116335 /* Double.swift in Sources */,
+				4553CC2930BFE7BB00C5C698 /* SavedNewsSheet.swift in Sources */,
 				459ED36730A8B9E900116335 /* PreviewProvider.swift in Sources */,
 				459ED36830A8B9E900116335 /* String.swift in Sources */,
 				459ED36930A8B9E900116335 /* UIApplication.swift in Sources */,
@@ -613,6 +656,7 @@
 				459ED36A30A8B9E900116335 /* CoinDetailModel.swift in Sources */,
 				459ED36B30A8B9E900116335 /* CoinModel.swift in Sources */,
 				459ED36C30A8B9E900116335 /* MarketChartModel.swift in Sources */,
+				4553CC2B30BFE93500C5C698 /* NewsFeaturedCardView.swift in Sources */,
 				459ED36D30A8B9E900116335 /* MarketDataModel.swift in Sources */,
 				459ED36E30A8B9E900116335 /* PortfolioContainer.xcdatamodeld in Sources */,
 				459ED36F30A8B9E900116335 /* StatisticModel.swift in Sources */,
@@ -621,6 +665,11 @@
 				459ED37130A8B9E900116335 /* CoinDetailDataService.swift in Sources */,
 				459ED37230A8B9E900116335 /* CoinImageService.swift in Sources */,
 				459ED37330A8B9E900116335 /* MarketChartDataService.swift in Sources */,
+				4553CC2030BFE6CF00C5C698 /* NewsViewModel.swift in Sources */,
+				4553CC2130BFE6CF00C5C698 /* NewsArticleDetailSheet.swift in Sources */,
+				4553CC2230BFE6CF00C5C698 /* NewsArticleRowView.swift in Sources */,
+				4553CC2430BFE6CF00C5C698 /* NewsThumbnailView.swift in Sources */,
+				4553CC2530BFE6CF00C5C698 /* NewsView.swift in Sources */,
 				4553CC0830BF1ACC00C5C698 /* NewsArticleModel.swift in Sources */,
 				459ED37430A8B9E900116335 /* MarketDataService.swift in Sources */,
 				4553CB8F30AF0E7F00C5C698 /* CashWalletViewModel.swift in Sources */,

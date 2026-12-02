@@ -30,6 +30,8 @@ struct HeaderView: View {
     var showProBadge: Bool = false
     var showSearchButton: Bool = true
     var showsDismissButton: Bool = false
+    var savedCount: Int? = nil
+    var onSavedTap: (() -> Void)? = nil
     var onRefresh: (() -> Void)? = nil
     var onAdd: (() -> Void)? = nil
     var onDismiss: (() -> Void)? = nil
@@ -46,6 +48,8 @@ struct HeaderView: View {
         showProBadge: Bool = false,
         showSearchButton: Bool = true,
         showsDismissButton: Bool = false,
+        savedCount: Int? = nil,
+        onSavedTap: (() -> Void)? = nil,
         onRefresh: (() -> Void)? = nil,
         onAdd: (() -> Void)? = nil,
         onDismiss: (() -> Void)? = nil
@@ -59,6 +63,8 @@ struct HeaderView: View {
         self.showProBadge = showProBadge
         self.showSearchButton = showSearchButton
         self.showsDismissButton = showsDismissButton
+        self.savedCount = savedCount
+        self.onSavedTap = onSavedTap
         self.onRefresh = onRefresh
         self.onAdd = onAdd
         self.onDismiss = onDismiss
@@ -122,6 +128,39 @@ struct HeaderView: View {
                                 )
                         }
                         .buttonStyle(.plain)
+                    }
+                    
+                    // Optional Saved Posts Button (e.g. for News)
+                    if let onSavedTap = onSavedTap {
+                        let count = savedCount ?? 0
+                        Button {
+                            HapticManager.impact(style: .light)
+                            onSavedTap()
+                        } label: {
+                            ZStack(alignment: .topTrailing) {
+                                Image(systemName: count > 0 ? "bookmark.fill" : "bookmark")
+                                    .font(.system(size: 16, weight: .semibold))
+                                    .foregroundStyle(count > 0 ? Color.yellow : Color.theme.accent)
+                                    .frame(width: 38, height: 38)
+                                    .background(
+                                        Circle()
+                                            .fill(count > 0 ? Color.yellow.opacity(0.14) : Color.theme.secondaryText.opacity(0.1))
+                                    )
+                                
+                                if count > 0 {
+                                    Text("\(min(count, 99))")
+                                        .font(.system(size: 9, weight: .black))
+                                        .foregroundStyle(Color.theme.background)
+                                        .padding(.horizontal, 4)
+                                        .padding(.vertical, 1.5)
+                                        .background(Color.theme.accent)
+                                        .clipShape(Capsule())
+                                        .offset(x: 4, y: -3)
+                                }
+                            }
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel("Saved Posts")
                     }
                     
                     // Refresh Button

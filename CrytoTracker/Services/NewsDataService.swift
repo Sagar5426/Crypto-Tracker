@@ -43,7 +43,6 @@ enum NewsServiceError: LocalizedError {
 final class NewsDataService: Sendable {
     
     private let session: URLSession
-    private static let bookmarksKey = "coinpilot_news_bookmarked_ids"
     
     init(session: URLSession = .shared) {
         self.session = session
@@ -74,17 +73,6 @@ final class NewsDataService: Sendable {
         case .cryptoCompare(let apiKey):
             return try await fetchFromCryptoCompare(apiKey: apiKey)
         }
-    }
-    
-    // MARK: - Bookmarks Persistence
-    
-    func loadBookmarkedIDs() -> Set<String> {
-        let saved = UserDefaults.standard.stringArray(forKey: Self.bookmarksKey) ?? []
-        return Set(saved)
-    }
-    
-    func saveBookmarkedIDs(_ ids: Set<String>) {
-        UserDefaults.standard.set(Array(ids), forKey: Self.bookmarksKey)
     }
 }
 
